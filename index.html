@@ -1,0 +1,1144 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>迟来的告白 · 于逸凡 & 李素哲</title>
+
+<style>
+
+/* =========================
+   基础
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+
+    font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    sans-serif;
+
+    background:#120d10;
+
+    color:#fff;
+
+    -webkit-font-smoothing:antialiased;
+}
+
+
+/* =========================
+   背景
+========================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at 50% 40%,
+        rgba(153,73,92,.22),
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at 20% 80%,
+        rgba(115,55,75,.18),
+        transparent 35%
+    ),
+
+    linear-gradient(
+        135deg,
+        #120d10,
+        #1d1116,
+        #100c0e
+    );
+
+    z-index:-2;
+}
+
+
+/* 光晕 */
+
+.glow{
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,160,175,.13),
+        transparent 70%
+    );
+
+    filter:blur(20px);
+
+    animation:
+    glowMove 8s infinite alternate ease-in-out;
+}
+
+
+.glow1{
+
+    top:-120px;
+    left:-100px;
+}
+
+.glow2{
+
+    right:-120px;
+    bottom:-100px;
+
+    animation-delay:2s;
+}
+
+
+@keyframes glowMove{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(50px,30px) scale(1.2);
+    }
+
+}
+
+
+/* =========================
+   页面
+========================= */
+
+.page{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:
+    scale(1.04)
+    translateY(15px);
+
+    transition:
+    opacity 1s ease,
+    transform 1s ease,
+    visibility 1s;
+
+}
+
+
+.page.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+    scale(1)
+    translateY(0);
+
+}
+
+
+/* =========================
+   内容
+========================= */
+
+.content{
+
+    width:100%;
+
+    max-width:720px;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/* 顶部小字 */
+
+.eyebrow{
+
+    font-size:11px;
+
+    letter-spacing:6px;
+
+    color:
+    rgba(255,210,218,.58);
+
+    margin-bottom:28px;
+
+}
+
+
+/* 大标题 */
+
+.title{
+
+    font-size:
+    clamp(42px,9vw,72px);
+
+    font-weight:300;
+
+    letter-spacing:5px;
+
+    line-height:1.35;
+
+}
+
+
+.title span{
+
+    color:#f0a6b5;
+
+}
+
+
+/* 副标题 */
+
+.subtitle{
+
+    margin-top:22px;
+
+    font-size:15px;
+
+    letter-spacing:3px;
+
+    color:
+    rgba(255,255,255,.55);
+
+}
+
+
+/* =========================
+   按钮
+========================= */
+
+.button{
+
+    margin-top:50px;
+
+    padding:
+    14px 38px;
+
+    border-radius:50px;
+
+    border:
+    1px solid
+    rgba(255,190,201,.45);
+
+    background:
+    rgba(255,255,255,.04);
+
+    color:#fff;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+.button:hover{
+
+    background:
+    rgba(255,150,170,.16);
+
+    border-color:
+    rgba(255,200,210,.8);
+
+    transform:
+    translateY(-3px);
+
+}
+
+
+/* =========================
+   章节
+========================= */
+
+.chapter{
+
+    font-size:11px;
+
+    letter-spacing:5px;
+
+    color:#d893a2;
+
+    margin-bottom:25px;
+
+}
+
+
+.chapter-title{
+
+    font-size:
+    clamp(30px,7vw,48px);
+
+    font-weight:300;
+
+    line-height:1.5;
+
+    margin-bottom:35px;
+
+}
+
+
+/* =========================
+   正文
+========================= */
+
+.story{
+
+    font-size:
+    clamp(17px,4vw,21px);
+
+    line-height:2.3;
+
+    font-weight:300;
+
+    color:
+    rgba(255,255,255,.82);
+
+}
+
+
+.story .highlight{
+
+    color:#f1a4b4;
+
+}
+
+
+/* =========================
+   特殊文字
+========================= */
+
+.quote{
+
+    font-size:
+    clamp(25px,6vw,42px);
+
+    font-weight:300;
+
+    line-height:1.8;
+
+}
+
+
+.quote span{
+
+    color:#efa2b2;
+
+}
+
+
+/* =========================
+   表白
+========================= */
+
+.heart{
+
+    font-size:65px;
+
+    margin-bottom:20px;
+
+    animation:
+    heartBeat 1.5s infinite;
+
+}
+
+
+@keyframes heartBeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+
+}
+
+
+.love-title{
+
+    font-size:
+    clamp(42px,10vw,68px);
+
+    font-weight:300;
+
+    letter-spacing:7px;
+
+    color:#f4a7b7;
+
+    margin-bottom:30px;
+
+}
+
+
+.signature{
+
+    margin-top:45px;
+
+    font-size:15px;
+
+    letter-spacing:4px;
+
+    color:
+    rgba(255,255,255,.5);
+
+}
+
+
+/* =========================
+   最终页面
+========================= */
+
+.final-title{
+
+    font-size:
+    clamp(32px,8vw,55px);
+
+    font-weight:300;
+
+    line-height:1.6;
+
+    margin-bottom:35px;
+
+}
+
+
+.final-title span{
+
+    color:#f0a3b3;
+
+}
+
+
+.final-text{
+
+    font-size:
+    clamp(17px,4vw,21px);
+
+    line-height:2.3;
+
+    color:
+    rgba(255,255,255,.85);
+
+}
+
+
+.final-text strong{
+
+    display:block;
+
+    margin-top:30px;
+
+    color:#f1a6b5;
+
+    font-weight:400;
+
+}
+
+
+/* =========================
+   最后署名
+========================= */
+
+.final-sign{
+
+    margin-top:45px;
+
+    font-size:14px;
+
+    letter-spacing:5px;
+
+    color:
+    rgba(255,255,255,.55);
+
+}
+
+
+/* =========================
+   爱心粒子
+========================= */
+
+.love-particle{
+
+    position:fixed;
+
+    bottom:-40px;
+
+    color:#ee9aaa;
+
+    font-size:
+    calc(12px + 18 * var(--size));
+
+    opacity:0;
+
+    pointer-events:none;
+
+    animation:
+    floatUp
+    var(--duration)
+    linear
+    forwards;
+
+    z-index:5;
+
+}
+
+
+@keyframes floatUp{
+
+    0%{
+
+        transform:
+        translateY(0)
+        translateX(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:.8;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-110vh)
+        translateX(var(--move))
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =========================
+   星星
+========================= */
+
+.star{
+
+    position:fixed;
+
+    width:2px;
+    height:2px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    opacity:.3;
+
+    animation:
+    twinkle
+    var(--time)
+    infinite
+    alternate;
+
+}
+
+
+@keyframes twinkle{
+
+    from{
+        opacity:.15;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:.7;
+        transform:scale(1.5);
+    }
+
+}
+
+
+/* =========================
+   手机适配
+========================= */
+
+@media(max-width:600px){
+
+    .page{
+
+        padding:
+        25px;
+
+    }
+
+    .eyebrow{
+
+        letter-spacing:4px;
+
+    }
+
+    .title{
+
+        letter-spacing:3px;
+
+    }
+
+    .story{
+
+        line-height:2.15;
+
+    }
+
+    .button{
+
+        margin-top:38px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- 背景 -->
+
+<div class="background">
+
+    <div class="glow glow1"></div>
+
+    <div class="glow glow2"></div>
+
+</div>
+
+
+<!-- =========================
+     第一页
+========================= -->
+
+<section
+class="page active"
+id="page1">
+
+<div class="content">
+
+    <div class="eyebrow">
+        A LETTER FOR YOU
+    </div>
+
+    <div class="title">
+
+        于逸凡
+        <span>×</span>
+        李素哲
+
+    </div>
+
+    <div class="subtitle">
+
+        一封迟来的告白
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(2)">
+
+        打开这封信
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第二页
+========================= -->
+
+<section
+class="page"
+id="page2">
+
+<div class="content">
+
+    <div class="chapter">
+        CHAPTER 01
+    </div>
+
+    <div class="quote">
+
+        别人都是<br>
+
+        <span>先表白，再相爱。</span>
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(3)">
+
+        继续
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第三页
+========================= -->
+
+<section
+class="page"
+id="page3">
+
+<div class="content">
+
+    <div class="chapter">
+        CHAPTER 02
+    </div>
+
+    <div class="quote">
+
+        而我们，<br>
+
+        是
+        <span>先相爱，</span><br>
+
+        再补上这份告白。
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(4)">
+
+        我想继续说
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第四页
+========================= -->
+
+<section
+class="page"
+id="page4">
+
+<div class="content">
+
+    <div class="chapter">
+        CHAPTER 03
+    </div>
+
+    <div class="chapter-title">
+
+        有些喜欢<br>
+        从来没有正式说出口
+
+    </div>
+
+    <div class="story">
+
+        很多心动都散落在<br>
+
+        <span class="highlight">
+        日常的点点滴滴
+        </span>
+
+        <br><br>
+
+        没有正式的说出口，<br>
+
+        但我的喜欢一直都在。
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(5)">
+
+        下一页
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第五页
+========================= -->
+
+<section
+class="page"
+id="page5">
+
+<div class="content">
+
+    <div class="chapter">
+        CHAPTER 04
+    </div>
+
+    <div class="chapter-title">
+
+        李素哲
+
+    </div>
+
+    <div class="story">
+
+        谢谢你，<br>
+
+        包容我的不善言辞。
+
+        <br><br>
+
+        有些话我可能不太会说，<br>
+
+        有些情绪也不太会表达。
+
+        <br><br>
+
+        但请你相信，<br>
+
+        我的喜欢一直都很认真。
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(6)">
+
+        还有一句
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第六页
+========================= -->
+
+<section
+class="page"
+id="page6">
+
+<div class="content">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <div class="love-title">
+
+        我喜欢你
+
+    </div>
+
+    <div class="story">
+
+        所以这一次，<br>
+
+        我想认认真真地告诉你。
+
+        <br><br>
+
+        <span class="highlight">
+
+        往后的日子，<br>
+        我会把所有的温柔都给到你。
+
+        </span>
+
+    </div>
+
+    <div class="signature">
+
+        —— 于逸凡
+
+    </div>
+
+    <button
+    class="button"
+    onclick="nextPage(7)">
+
+        最后一句
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     第七页
+========================= -->
+
+<section
+class="page"
+id="page7">
+
+<div class="content">
+
+    <div class="chapter">
+        THE END
+    </div>
+
+    <div class="final-title">
+
+        李素哲，<br>
+
+        <span>往后也请多多指教。</span>
+
+    </div>
+
+    <div class="final-text">
+
+        这不是一场突然的告白。
+
+        <br><br>
+
+        只是想把那些<br>
+        曾经藏在日常里的心动，<br>
+        一点一点告诉你。
+
+        <strong>
+            原来最好的爱情，<br>
+            是我们已经相爱，<br>
+            才发现这份告白只是迟到了。
+        </strong>
+
+    </div>
+
+    <div class="final-sign">
+
+       于逸凡 ❤️ 李素哲
+
+    </div>
+
+    <button
+    class="button"
+    onclick="loveRain()">
+
+        收下这份告白
+
+    </button>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+/* =========================
+   页面切换
+========================= */
+
+function nextPage(number){
+
+    const pages =
+    document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("page"+number)
+        .classList.add("active");
+
+    },100);
+
+}
+
+
+/* =========================
+   背景星星
+========================= */
+
+function createStars(){
+
+    for(let i=0;i<45;i++){
+
+        const star =
+        document.createElement("div");
+
+        star.className="star";
+
+        star.style.left =
+        Math.random()*100+"%";
+
+        star.style.top =
+        Math.random()*100+"%";
+
+        star.style.setProperty(
+            "--time",
+            1.5 + Math.random()*3 + "s"
+        );
+
+        document.body.appendChild(star);
+
+    }
+
+}
+
+
+/* =========================
+   爱心雨
+========================= */
+
+function loveRain(){
+
+    for(let i=0;i<80;i++){
+
+        setTimeout(()=>{
+
+            const heart =
+            document.createElement("div");
+
+            heart.className =
+            "love-particle";
+
+            heart.innerHTML =
+            Math.random() > .3
+            ? "♥"
+            : "♡";
+
+            heart.style.left =
+            Math.random()*100+"%";
+
+            heart.style.setProperty(
+                "--size",
+                Math.random()
+            );
+
+            heart.style.setProperty(
+                "--duration",
+                4 + Math.random()*5 + "s"
+            );
+
+            heart.style.setProperty(
+                "--move",
+                (Math.random()*200-100)+"px"
+            );
+
+            document.body.appendChild(heart);
+
+            setTimeout(()=>{
+
+                heart.remove();
+
+            },9000);
+
+        },i*60);
+
+    }
+
+}
+
+
+/* =========================
+   启动
+========================= */
+
+createStars();
+
+</script>
+
+
+</body>
+
+</html>
+```
